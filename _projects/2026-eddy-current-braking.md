@@ -3,7 +3,7 @@ layout: project
 title: Eddy Current Braking System
 description: MAE 3260 - System Dynamics and Control
 technologies: [PID Control, Transfer Functions, System Modeling]
-image: assets/images/eddy-current-braking/system.png
+image: assets/images/system.png
 ---
 
 <style>
@@ -12,7 +12,7 @@ image: assets/images/eddy-current-braking/system.png
 
 **Topic of Interest:** CUAir Airdrop System
 
-[Download the original full report (PDF)]({{ "/assets/images/eddy-current-braking/report.pdf" | relative_url }})
+[Download the original full report (PDF)]({{ "/assets/images/report.pdf" | relative_url }})
 
 **Abstract:** The CUAir project team has a controlled airdrop mission with a goal to slow down a payload to a specific speed before landing on its target. The payload weight (up to 3 lbs) is unknown until competition, so an adaptive braking system that uses electromagnetic brakes would be necessary. The system needs to use a PID controller to compensate for the rotation rate error as it approaches landing. We decided to study this project because it achieves a relevant mission goal which has struggled in the past. We plan to study whether this system is feasible for a payload of this size, and also how to implement the controls.
 
@@ -46,11 +46,11 @@ Figure 1: Possible payload weight distribution
 ## Block Diagram
 Since the inputs given before competition are the required landing speed and drop height, we worked from there to continuously check the output speed. Our block diagram shows a PID controller that goes to a current limiter to preserve the power of the aircraft. Once the control math is completed, the payload mass will be inputted, and the resulting speed will be compared to our requirement, creating a closed-loop system as shown below.
 
-![Report figure]({{ "/assets/images/eddy-current-braking/system.png" | relative_url }}){: .eddy-figure }
+![Report figure]({{ "/assets/images/system.png" | relative_url }}){: .eddy-figure }
 
 Figure 2: Proposed physical system with actively controlled electromagnet and rotational speed feedback
 
-![Report figure]({{ "/assets/images/eddy-current-braking/block-diagram.jpg" | relative_url }}){: .eddy-figure }
+![Report figure]({{ "/assets/images/block-diagram.jpg" | relative_url }}){: .eddy-figure }
 
 Figure 3: Completed Block Diagram
 
@@ -291,19 +291,19 @@ However, going back to the initial reason for implementing this controller, we d
 ## Comparison to other systems
 Using the passive braking system, payloads with weight $W \leq 1.58\ lbs\ $meet the drop speed requirement. Payloads with $W \geq 0.9\ lbs\ $meet the drop radius requirement. This aligns with physical expectations for this system: if the passive magnet is tuned to 1.58 lbs, all weights below this value will drop slower; however, the longer drop time of lighter payloads makes them more susceptible to wind drift and failure to meet the drop radius requirement. The expected wind velocity is $v_{wind} = 1\ m/s$, uniform across the drop distance. The drag against the wind velocity is calculated from the 11 x 9 in. face of the airdrop bounding box with $C_{d} = 1.05$. The range of weights that satisfy both requirements is $0.9 \leq W \leq 1.58\ lbs$, which is 45% of the possible weight distribution.
 
-![Report figure]({{ "/assets/images/eddy-current-braking/passive.png" | relative_url }}){: .eddy-figure }
+![Report figure]({{ "/assets/images/passive.png" | relative_url }}){: .eddy-figure }
 
 Figures 4, 5, and 6: Performance Graphs of Passive Braking System
 
 Using the PID controller, all payloads meet the drop speed requirement, and payloads with $W \geq 0.11\ lbs$ meet the drop radius requirement. Nearly all payloads (99.9%) meet both requirements.
 
-![Report figure]({{ "/assets/images/eddy-current-braking/pid.png" | relative_url }}){: .eddy-figure }
+![Report figure]({{ "/assets/images/pid.png" | relative_url }}){: .eddy-figure }
 
 Figures 7, 8, and 9: Performance Graphs of PID Controller System
 
 The system response of the PID controller with respect to time was also simulated:
 
-![Report figure]({{ "/assets/images/eddy-current-braking/response.png" | relative_url }}){: .eddy-figure }
+![Report figure]({{ "/assets/images//response.png" | relative_url }}){: .eddy-figure }
 
 Figures 10 and 11: System Response of PID Controller System
 
