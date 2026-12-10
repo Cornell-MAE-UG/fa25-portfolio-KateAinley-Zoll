@@ -5,119 +5,97 @@ description: MAE 3270 Torque Wrench Final Design Project
 technologies: [None]
 image: assets/images/wrench_caddimensions.png
 ---
-## MAE 3270: Torque Wrench Final Design Project
-By: Adair Bluman, Kate Ainley-Zoll
 
-**5.1 The Baseline Design**
-
-## 5.1.1 Results
-
-Results: Hand Calculation of Base Design
-
-**Baseline MATLAB code**
-
-![]({{ "/assets/images/3270matlab.png" | relative_url }})
-
-**Output**
-
-load_point_deflection = 0.4214
-
-max_normal_stress = 3.5556e+04
-
-safety_factor_strength = 10.4062
-
-safety_factor_crack_growth = 1.0626
-
-safety_factor_fatigue = 4.2188
-
-weight = 1.0440
-
-material_cost = 6.2640
-
-recyclable = 'yes'
-
-fresh_water_resistance = 'acceptable'
-
-machinability = 'average'
-
-The baseline design fails the load point deflection and safety factor for crack growth criteria.
-
-Results: FEM Calculation of Base Design
-
-![]({{ "/assets/images/3270ansys1.png" | relative_url }})
-
-![]({{ "/assets/images/3270ansys_deflection.png" | relative_url }})
-
-The maximum normal stress was 96.2 ksi and the maximum deflection was 0.4667 in.
-
-## 5.1.2 Questions
-
-How do the FEM and hand calculated maximum normal stresses compare? If they
-differ significantly, why?
-
-The hand calculated maximum normal stress was much smaller than the FEM maximum normal stress (35 ksi vs 96.2 ksi.) This is probably because the FEM considered many more aspects of the geometry of the torque wrench, such as the attachment point of the wrench itself rather than the entire wrench considered as a rectangular shape in the hand calculations.
-
-How do the FEM and hand calculated displacements compare? If they differ, why?
-
-The hand calculated and FEM displacements were very similar: 0.41 vs 0.46 inches.
-
-**5.2 Your Design**
-
-## Results
-
-1. CAD Model
-
-![]({{ "/assets/images/wrench_caddimensions.png" | relative_url }})
-
-2. Describe material used and its relevant mechanical properties.
-
-The material we used was AISI 6150 Cr-V alloyed annealed steel. We chose this because we read that it is a typical material used in applications such as hand tools, while being environmentally friendly, corrosion-resistant, cheap and light. 
-
-3. Diagram communicating how loads and boundary conditions were applied to your FEM
-model.
-
-![]({{ "/assets/images/wrench_ansysdimensions.png" | relative_url }})
-
-4. Contour plot of maximum normal stress from FEM
-
-![]({{ "/assets/images/wrench_normalstress.png" | relative_url }})
-
-5. Summarize results from FEM calculation showing maximum normal stress (anywhere)
-and load point deflection
-
-![]({{ "/assets/images/wrench_normalstress.png" | relative_url }})
-![]({{ "/assets/images/wrench_deflection.png" | relative_url }})
-
-Our updated design has a maximum normal stress of 96.4 ksi and a maximum deflection of 1.6311 inches.
-
-6. Give weight in lb, cost in USD and summarize recyclability, machinability and corrosion
-resistance of your design.
-
-Our final design is a wrench made of AISI 6150 Cr-V alloy steel, weighing 0.513 lbs with a material cost of $0.3724. Cr-V steel is recyclable, with machinability rating 'good' and fresh water (corrosion) resistance 'acceptable.'
-(All material properties from Granta database, AISI 6150 Cr-V alloy annealed steel)
-
-**Reflection**
-
-1. What other environmental, economic, safety or aesthetic factors would you consider in
-a design that you were going to manufacture and sell?
-
-- Some additional factors to consider in this design would be the manufacturing process (for example, the environmental impact, cost, or availability of the machines, people, or location of the manufacturing required to produce this tool), the ergonomic aspects of the design (such as measured ease of prolonged use or force required to operate), or the failure modes (in order to ensure the wrench will fail safely so it does not injure the user). Additionally, it might be more aesthetic and ergonomic for our design to add some non-structural fillets or a handle covering of softer material so torque wrench is not uncomfortable to use and it is easy to store. 
-
-2. What additional information, knowledge and skills would you need to acquire to fully
-design, cost and manufacture such a torque wrench?
-
-- Most importantly, we would need to know a lot more about the the manufacturing process. The manufacturing process will affect the design because we will need to consider the machines and skills required to produce this tool (for example, if the wrench will be CNCed, forged, heat-treated, hardened, etc.). This will also affect the cost, as depending on where and how the wrench is manufactured, the cost and also the time required to produce the wrench will change.  Depending on how many torque wrenches we are planning on producing and demand for our torque wrench, the manufacturing method will also change, as 1000 wrenches from a large manufacturer would likely be cheaper per wrench than producing just 1. 
-
-In terms of design, there are multiple types of torque wrench with different ways of indicating when the required torque has been reached. We would need to design the internals of the wrench (ex. a spring system) to click or otherwise measure when the torque has been reached and indicate this to the user. For this, we would need to consider typical torque ranges and decide on which one is best for this design.
-
-3. Beyond Google searching and AI queries, and if your job depended on it, how would
+<h2>MAE 3270: Torque Wrench Final Design Project</h2>
+<p>By: Adair Bluman, Kate Ainley-Zoll</p>
+<p><strong>5.1 The Baseline Design</strong></p>
+<h2>5.1.1 Results</h2>
+<p>Results: Hand Calculation of Base Design</p>
+<p><strong>Baseline MATLAB code</strong></p>
+<p><img style="max-width:100%;height:auto;" src="{{ "/assets/images/3270matlab.png" | relative_url }}" alt="" /></p>
+<p><strong>Output</strong></p>
+<p>load_point_deflection = 0.4214</p>
+<p>max_normal_stress = 3.5556e+04</p>
+<p>safety_factor_strength = 10.4062</p>
+<p>safety_factor_crack_growth = 1.0626</p>
+<p>safety_factor_fatigue = 4.2188</p>
+<p>weight = 1.0440</p>
+<p>material_cost = 6.2640</p>
+<p>recyclable = 'yes'</p>
+<p>fresh_water_resistance = 'acceptable'</p>
+<p>machinability = 'average'</p>
+<p>The baseline design fails the load point deflection and safety factor for crack growth criteria.</p>
+<p>Results: FEM Calculation of Base Design</p>
+<p><img style="max-width:100%;height:auto;" src="{{ "/assets/images/3270ansys1.png" | relative_url }}" alt="" /></p>
+<p><img style="max-width:100%;height:auto;" src="{{ "/assets/images/3270ansys_deflection.png" | relative_url }}" alt="" /></p>
+<p>The maximum normal stress was 96.2 ksi and the maximum deflection was 0.4667 in.</p>
+<h2>5.1.2 Questions</h2>
+<p>How do the FEM and hand calculated maximum normal stresses compare? If they
+differ significantly, why?</p>
+<p>The hand calculated maximum normal stress was much smaller than the FEM maximum normal stress (35 ksi vs 96.2 ksi.) This is probably because the FEM considered many more aspects of the geometry of the torque wrench, such as the attachment point of the wrench itself rather than the entire wrench considered as a rectangular shape in the hand calculations.</p>
+<p>How do the FEM and hand calculated displacements compare? If they differ, why?</p>
+<p>The hand calculated and FEM displacements were very similar: 0.41 vs 0.46 inches.</p>
+<p><strong>5.2 Your Design</strong></p>
+<h2>Results</h2>
+<ol>
+<li>CAD Model</li>
+</ol>
+<p><img style="max-width:100%;height:auto;" src="{{ "/assets/images/wrench_caddimensions.png" | relative_url }}" alt="" /></p>
+<ol start="2">
+<li>Describe material used and its relevant mechanical properties.</li>
+</ol>
+<p>The material we used was AISI 6150 Cr-V alloyed annealed steel. We chose this because we read that it is a typical material used in applications such as hand tools, while being environmentally friendly, corrosion-resistant, cheap and light.</p>
+<ol start="3">
+<li>Diagram communicating how loads and boundary conditions were applied to your FEM
+model.</li>
+</ol>
+<p><img style="max-width:100%;height:auto;" src="{{ "/assets/images/wrench_ansysdimensions.png" | relative_url }}" alt="" /></p>
+<ol start="4">
+<li>Contour plot of maximum normal stress from FEM</li>
+</ol>
+<p><img style="max-width:100%;height:auto;" src="{{ "/assets/images/wrench_normalstress.png" | relative_url }}" alt="" /></p>
+<ol start="5">
+<li>Summarize results from FEM calculation showing maximum normal stress (anywhere)
+and load point deflection</li>
+</ol>
+<p><img style="max-width:100%;height:auto;" src="{{ "/assets/images/wrench_normalstress.png" | relative_url }}" alt="" />
+<img style="max-width:100%;height:auto;" src="{{ "/assets/images/wrench_deflection.png" | relative_url }}" alt="" /></p>
+<p>Our updated design has a maximum normal stress of 96.4 ksi and a maximum deflection of 1.6311 inches.</p>
+<ol start="6">
+<li>Give weight in lb, cost in USD and summarize recyclability, machinability and corrosion
+resistance of your design.</li>
+</ol>
+<p>Our final design is a wrench made of AISI 6150 Cr-V alloy steel, weighing 0.513 lbs with a material cost of $0.3724. Cr-V steel is recyclable, with machinability rating 'good' and fresh water (corrosion) resistance 'acceptable.'
+(All material properties from Granta database, AISI 6150 Cr-V alloy annealed steel)</p>
+<p><strong>Reflection</strong></p>
+<ol>
+<li>What other environmental, economic, safety or aesthetic factors would you consider in
+a design that you were going to manufacture and sell?</li>
+</ol>
+<ul>
+<li>Some additional factors to consider in this design would be the manufacturing process (for example, the environmental impact, cost, or availability of the machines, people, or location of the manufacturing required to produce this tool), the ergonomic aspects of the design (such as measured ease of prolonged use or force required to operate), or the failure modes (in order to ensure the wrench will fail safely so it does not injure the user). Additionally, it might be more aesthetic and ergonomic for our design to add some non-structural fillets or a handle covering of softer material so torque wrench is not uncomfortable to use and it is easy to store.</li>
+</ul>
+<ol start="2">
+<li>What additional information, knowledge and skills would you need to acquire to fully
+design, cost and manufacture such a torque wrench?</li>
+</ol>
+<ul>
+<li>Most importantly, we would need to know a lot more about the the manufacturing process. The manufacturing process will affect the design because we will need to consider the machines and skills required to produce this tool (for example, if the wrench will be CNCed, forged, heat-treated, hardened, etc.). This will also affect the cost, as depending on where and how the wrench is manufactured, the cost and also the time required to produce the wrench will change.  Depending on how many torque wrenches we are planning on producing and demand for our torque wrench, the manufacturing method will also change, as 1000 wrenches from a large manufacturer would likely be cheaper per wrench than producing just 1.</li>
+</ul>
+<p>In terms of design, there are multiple types of torque wrench with different ways of indicating when the required torque has been reached. We would need to design the internals of the wrench (ex. a spring system) to click or otherwise measure when the torque has been reached and indicate this to the user. For this, we would need to consider typical torque ranges and decide on which one is best for this design.</p>
+<ol start="3">
+<li>Beyond Google searching and AI queries, and if your job depended on it, how would
 you go about acquiring the requisite knowledge and skills and where might you find
-needed information?
-
-- Previous designs or design reports/manuals of similar tools or devices, guidance from engineering team leads or managers at our jobs, databases such as ASME or ASM for material properties and manufacturing methods. For the manufacturing process, speaking with each specific company we are planning to buy from about their manufacturing methods, abilities, scope, cost, material source, expectations for engineering drawings, etc. Additionally, some market research for demand and customer preference would be necessary if we were planning to sell the wrench.
-
-4. As you consider the above questions, why do you think that lifelong learning is es-
+needed information?</li>
+</ol>
+<ul>
+<li>Previous designs or design reports/manuals of similar tools or devices, guidance from engineering team leads or managers at our jobs, databases such as ASME or ASM for material properties and manufacturing methods. For the manufacturing process, speaking with each specific company we are planning to buy from about their manufacturing methods, abilities, scope, cost, material source, expectations for engineering drawings, etc. Additionally, some market research for demand and customer preference would be necessary if we were planning to sell the wrench.</li>
+</ul>
+<ol start="4">
+<li>As you consider the above questions, why do you think that lifelong learning is es-
 sential for engineers? How do you envision yourself approaching continuous learning
-throughout your career?
-
-- As the field of engineering is constantly changing, most recently with the use of AI, it's necessary to be a lifelong learner and maintain skills even if we don't currently use them. If an engineer stops learning new skills and seeking out opportunities to challenge themselves, they will quickly fall behind. One easy example is CAD and FEM software, which is continuously improving. For example, the version of Ansys we used in this project was first released in just 2002 and has been updated many times since! FEM tools are used widely in engineering and since an engineering career can last for decades, many engineers today have been working long before Workbench was released but likely use it (or an analogous product) frequently today. Throughout our mechanical engineering careers, we will likely need to keep up our learning not only of new software and tools like Ansys Workbench, but also improve our knowledge of related fields, such as electrical engineering or materials science engineering, as no engineering project exists in a vacuum and we'll be working with many different types of engineering over our career. 
+throughout your career?</li>
+</ol>
+<ul>
+<li>As the field of engineering is constantly changing, most recently with the use of AI, it's necessary to be a lifelong learner and maintain skills even if we don't currently use them. If an engineer stops learning new skills and seeking out opportunities to challenge themselves, they will quickly fall behind. One easy example is CAD and FEM software, which is continuously improving. For example, the version of Ansys we used in this project was first released in just 2002 and has been updated many times since! FEM tools are used widely in engineering and since an engineering career can last for decades, many engineers today have been working long before Workbench was released but likely use it (or an analogous product) frequently today. Throughout our mechanical engineering careers, we will likely need to keep up our learning not only of new software and tools like Ansys Workbench, but also improve our knowledge of related fields, such as electrical engineering or materials science engineering, as no engineering project exists in a vacuum and we'll be working with many different types of engineering over our career.</li>
+</ul>
